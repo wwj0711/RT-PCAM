@@ -36,7 +36,7 @@ This repository contains all scripts and figure sources distributed in **Online 
 | Four-state violation tracer, threshold sweep & CPU timing replay | **Released (`trace_and_sweep.py`)** | Runs directly on bundled `caches/*.jsonl` |
 | Finite review-capacity crossover calculator | **Released (`review_capacity.py`)** | Reproduces SH17 capacity trade-offs from Tables 1 & 2 |
 | Path-sanitized RT-DETR-L 640 prediction caches (SH17 val/test & Hard Hats v2) | **Released (`caches/`, with `SHA256SUMS.txt`)** | Bare filenames & numeric boxes only (no images) |
-| Editable publication figure sources (`Figs. 1–4`) | **Released (`Fig1_RTPCAM.pptx`, `Fig1_RTPCAM.svg`, `redraw_fig2.py`, `draw_vectors.py`)** | Attribution & coordinates in `FIG2_SOURCE.md` |
+| Editable publication figure sources (`Figs. 1–5`) | **Released (`Fig1_Motivation.pptx`, `Fig1_Motivation.svg`, `Fig2_RTPCAM.pptx`, `Fig2_RTPCAM.svg`, `redraw_fig2.py`, `draw_vectors.py`)** | Attribution & coordinates in `FIG2_SOURCE.md` |
 | Remaining detector caches, training scripts, trained weights & full real-time Core ML / Web deployment system | **Planned upon acceptance** | Full end-to-end streaming and asynchronous review system |
 
 ---
@@ -53,10 +53,12 @@ RT-PCAM/
 │   ├── sh17_val_rtdetr_l_640.jsonl
 │   ├── hardhats_v2_rtdetr_l_640.jsonl
 │   └── SHA256SUMS.txt
-├── Fig1_RTPCAM.pptx              # Editable native PowerPoint source for Fig. 1
-├── Fig1_RTPCAM.svg               # Editable vector SVG source for Fig. 1
-├── draw_vectors.py               # Vector generator for Figs. 3 and 4
-├── redraw_fig2.py                # Publication-grade generator for Fig. 2
+├── Fig1_Motivation.pptx          # Editable native PowerPoint source for Fig. 1 (motivation)
+├── Fig1_Motivation.svg           # Editable vector SVG source for Fig. 1 (motivation)
+├── Fig2_RTPCAM.pptx              # Editable native PowerPoint source for Fig. 2 (workflow)
+├── Fig2_RTPCAM.svg               # Editable vector SVG source for Fig. 2 (workflow)
+├── draw_vectors.py               # Vector generator for Figs. 4 and 5
+├── redraw_fig2.py                # Publication-grade generator for Fig. 3
 ├── FIG2_SOURCE.md                # Source image IDs, boxes, display scores & CC BY 4.0 attribution
 ├── inputs/                       # Hard Hats v2 qualitative cases (CC BY 4.0) + cases.json
 ├── requirements.txt              # Optional plotting dependencies (core code uses stdlib only)
@@ -109,7 +111,7 @@ Verify bundled cache integrity:
 shasum -a 256 -c caches/SHA256SUMS.txt
 ```
 
-### 3. Regenerate Publication Figures (Figs. 2–4)
+### 3. Regenerate Publication Figures (Figs. 3–5)
 
 ```bash
 pip install -r requirements.txt

@@ -1,4 +1,4 @@
-"""Figures 3 and 4 for the main paper, at 160 mm. Python 3, Matplotlib, Arial.
+"""Figures 4 and 5 for the main paper, at 160 mm. Python 3, Matplotlib, Arial.
 Run in the artwork directory. Copy the two PDFs into main/ to recompile.
 Values are transcribed at the precision of Tables 1, 2, 5, 6, 7 and Sect. 4.5.
 """
@@ -107,7 +107,7 @@ def fig3():
             rect(299,yy-3.1,128,6.2,"#F1F4F6")
             rect(299,yy-3.1,v*1.28,6.2,c)
             if j==2:text(451,yy,f"{v:.1f}",8.35,True,"right",teal)
-    save(3)
+    save(5)
 def fig4():
     canvas(257)
     panel(1,6,"a","Inference time by device (ms)")
@@ -155,7 +155,7 @@ def fig4():
         rect(275,y-4.5,134,9,"#F0F4F6");rect(275,y-4.5,134*v/45,9,teal if v<33.33 else blue)
         text(449,y,f"{v:.2f}",8.5,True,"right")
     x=275+134*33.33/45;rule(x,177,x,238,red,.9,(0,(3,1.5)))
-    save(4)
+    save(5)
 if __name__=="__main__":
     fig3()
     fig4()

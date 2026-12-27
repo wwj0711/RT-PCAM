@@ -1,16 +1,18 @@
-# Figures 1 and 2 | Hard Hats v2 qualitative cases
+# Figures 1–3 | Motivation, RT-PCAM workflow and Hard Hats v2 cases
 
-## Figure 1
+## Figures 1 and 2
 
-The editable sources for the layered RT-PCAM workflow are `Fig1_RTPCAM.pptx` (native PowerPoint shapes, connectors and text boxes) and `Fig1_RTPCAM.svg`. The photographic crops in H2, H3 and H5 come from three independent Hard Hats v2 test images listed below, using the H3 head and helmet boxes in `inputs/cases.json` (where the helmet score `0.35` falls below the uniform `0.50` cutoff and is retained as weak evidence under hysteresis).
+The editable sources for the research motivation diagram (Fig. 1) are `Fig1_Motivation.pptx` and `Fig1_Motivation.svg`.
 
-All labels use embedded vector fonts, and photographic crops are embedded at native pixel resolution without upsampling. In Fig. 1, the candidate-ownership graph, conflict-only pose landmarks and seven-frame track timeline are schematic illustrations of the RT-PCAM decision rules rather than consecutive video frames or additional detections on image H3.
+The editable sources for the layered RT-PCAM workflow are `Fig2_RTPCAM.ai` (six-layer Adobe Illustrator vector document), `Fig2_RTPCAM.pptx` (native PowerPoint shapes, connectors and text boxes), and `Fig2_RTPCAM.svg`. The photographic crops in H2, H3 and H5 come from three independent Hard Hats v2 test images listed below, using the H3 head and helmet boxes in `inputs/cases.json` (where the helmet score `0.35` falls below the uniform `0.50` cutoff and is retained as weak evidence under hysteresis).
 
-## Redrawing Figure 2
+All labels use embedded vector fonts, and photographic crops are embedded at native pixel resolution without upsampling. In Fig. 2, the candidate-ownership graph, conflict-only pose landmarks and seven-frame track timeline are schematic illustrations of the RT-PCAM decision rules rather than consecutive video frames or additional detections on image H3.
+
+## Redrawing Figure 3
 
 Keep `redraw_fig2.py` beside `inputs/` (requires Python 3.10+, NumPy, Pillow and Matplotlib, using Arial with fallback to Liberation Sans or DejaVu Sans):
 
-- `python3 redraw_fig2.py --wide-context` writes `Fig2_600ppi.pdf` (copy to `main/Fig2.pdf` for publication typesetting at `≥ 600` ppi) and a raster preview.
+- `python3 redraw_fig2.py --wide-context` writes `Fig2_600ppi.pdf` (copy to `main/Fig3.pdf` for publication typesetting at `≥ 600` ppi) and a raster preview.
 - `python3 redraw_fig2.py` writes a tighter-crop `Fig2.pdf` for close-up inspection.
 
 At the `160 × 75` mm figure size, the full-scene panels render at `1,084` ppi and the `--wide-context` crop panels render at `610` ppi (`305–406` ppi in the tighter inspection view), while bounding boxes, legends, rules and `8.05–9` pt labels remain vector graphics.
