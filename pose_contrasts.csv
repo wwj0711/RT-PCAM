@@ -1,0 +1,11 @@
+dataset,change,baseline,comparison,dTP_min,dTP_max,dFP_min,dFP_max,dJ_min,dJ_max,dR_pp_min,dR_pp_max,dFP_per_dTP_min,dFP_per_dTP_max,d_alert_outputs_min,d_alert_outputs_max,d_compliant_outputs_min,d_compliant_outputs_max
+SH17,retain,uniform_050,retain_050,-12,-12,-3,-3,16,16,-0.550206,-0.550206,,,,,,
+SH17,pose,retain_050,pose_050,256,256,19,19,-321,-321,11.737735,11.737735,0.074219,0.074219,,,,
+SH17,screening_threshold,pose_050,pose_070,-35,-35,-13,-13,-156,-156,-1.604768,-1.604768,,,,,,
+SH17,pose,retain_070,pose_070,250,250,18,18,-309,-309,11.462632,11.462632,0.072,0.072,,,,
+SH17,table_5,uniform_050,pose_070,209,209,3,3,-461,-461,9.58276,9.58276,,,,,,
+Hard Hats v2,retain,uniform_050,retain_050,-1,-1,-287,-287,-1,-1,-0.096339,-0.096339,,,,,,
+Hard Hats v2,pose,retain_050,pose_050,206,206,336,341,-915,-910,19.845857,19.845857,1.631068,1.65534,542,547,363,373
+Hard Hats v2,screening_threshold,pose_050,pose_070,-16,-16,-219,-214,-419,-409,-1.541426,-1.541426,,,,,,
+Hard Hats v2,pose,retain_070,pose_070,187,187,284,284,-793,-788,18.015414,18.015414,1.518717,1.518717,471,471,317,322
+Hard Hats v2,table_5,retain_050,pose_070,190,190,122,122,-1329,-1324,18.304432,18.304432,,,,,,

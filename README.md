@@ -1,10 +1,9 @@
 # RT-PCAM: Selective Wearer Association for Real-Time Safety Helmet Monitoring
 
-[![Paper](https://img.shields.io/badge/Journal-JRTIP%20(Under%20Review)-blue)](#citation)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-green)](#quick-start)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Official evaluation, violation-tracing, and review-capacity analysis repository for:
+Supplementary Code accompanies the manuscript
 
 > **RT-PCAM: selective wearer association for real-time safety helmet monitoring**  
 > Weijie Weng, Hui Ma\*, Boyang Zhang  
@@ -26,20 +25,9 @@ In crowded construction sites, object detectors often localize helmets accuratel
 
 ---
 
-## Release Status & Relationship to Online Resource 2 (`ESM_2.zip`)
+## Scope of the supplied data
 
-This repository contains all scripts and figure sources distributed in **Online Resource 2 (`ESM_2.zip`)**, plus **three path-sanitized RT-DETR-L 640 numeric prediction caches** (`caches/`, box coordinates and class scores only — zero raw images) so reviewers and readers can reproduce Tables 1, 2, and 4 out of the box.
-
-| Component | Status | Notes |
-| --- | --- | --- |
-| Core association policies (`v1`, `Hungarian`, `v2`, `v1+defer`, `v2+asym`, `v2+hyst`) & gated pose association | **Released (`ppe_v2_policy.py`)** | Python 3.10+ standard library only |
-| Four-state violation tracer, threshold sweep & CPU timing replay | **Released (`trace_and_sweep.py`)** | Runs directly on bundled `caches/*.jsonl` |
-| Finite review-capacity crossover calculator | **Released (`review_capacity.py`)** | Reproduces SH17 capacity trade-offs from Tables 1 & 2 |
-| Path-sanitized RT-DETR-L 640 prediction caches (SH17 val/test & Hard Hats v2) | **Released (`caches/`, with `SHA256SUMS.txt`)** | Bare filenames & numeric boxes only (no images) |
-| Editable publication figure sources (`Figs. 1–5`) | **Released (`Fig1_Motivation.pptx`, `Fig1_Motivation.svg`, `Fig2_RTPCAM.pptx`, `Fig2_RTPCAM.svg`, `redraw_fig2.py`, `draw_vectors.py`)** | Attribution & coordinates in `FIG2_SOURCE.md` |
-| Remaining detector caches, training scripts, trained weights & full real-time Core ML / Web deployment system | **Planned upon acceptance** | Full end-to-end streaming and asynchronous review system |
-
----
+The three path-sanitized numeric caches cover RT-DETR-L at 640 pixels. They contain detector outputs and reference annotations. They support Tables 1 and 2 and the RT-DETR-L rows of Tables 4 and S11. The other four detectors are represented by aggregate counts. Their raw predictions are required for an independent image-level replay. Pose counts inferred from rounded metrics have a separate provenance described in `README_pose.md`. The archive contains no video tracks or per-image pose landmarks.
 
 ## Repository Structure
 
@@ -48,6 +36,13 @@ RT-PCAM/
 ├── ppe_v2_policy.py              # Standalone RT-PCAM policies & conflict-gated pose association
 ├── trace_and_sweep.py            # Prediction-cache replay, 4-state transitions & threshold sweep
 ├── review_capacity.py            # Review-capacity crossover calculator (Tables 1 & 2)
+├── replay_static.py              # RT-DETR-L false alerts and frozen hysteresis thresholds
+├── transfer_validation.csv       # All 65 SH17 validation settings
+├── transfer_results.csv          # Selected settings and fixed controls across five detectors
+├── pose_bounds.py                # Integer count ranges compatible with printed metrics
+├── README_pose.md                # Methods and provenance for Table S12
+├── pose_stages.csv               # Counts by policy
+├── pose_contrasts.csv            # Paired policy differences
 ├── caches/                       # Path-sanitized numeric RT-DETR-L 640 caches (no images)
 │   ├── sh17_test_rtdetr_l_640.jsonl
 │   ├── sh17_val_rtdetr_l_640.jsonl
@@ -67,12 +62,22 @@ RT-PCAM/
 
 ---
 
-## Quick Start
+## Quick start
 
-```bash
-git clone https://github.com/wwj0711/RT-PCAM.git
-cd RT-PCAM
+Extract the archive and run the following commands in its top directory. The evaluation routines use Python 3.10 or later and the standard library. No network connection is needed.
+
+### Additional checks in Sections S2, S3 and S10
+
+```sh
+python3 replay_static.py --output replay
+python3 pose_bounds.py --source . --output replay
 ```
+
+The first command verifies the three cache hashes, then writes `validation.csv`, `test.csv` and `selection.json`. FP_m counts alerts on matched helmeted references. FP_x counts unmatched alerts. J counts all referrals. TP, U, C and M partition reference violations. Uncertain SH17 references contribute to N but do not enter binary scores. F and Q are measured per 100 references and R is measured per 100 violations.
+
+In `transfer_validation.csv`, keep rows with 100 FP ≤ 3 N and 100 J ≤ 40 N. Maximize TP within detector, breaking a tie retrospectively by the largest 2 TP / (N_pos + TP + FP). The selected SH17 thresholds are reused without target tuning. In `transfer_results.csv`, compare **frozen** and **control** on Hard Hats v2 to check Table S11. Both use hysteresis, with 0.50 as the control. The **uniform** and **asymmetric** rows use different helmet rules. Table 4 reports these two policies for three detectors. The two other medium YOLO detectors were included in a separate post hoc replay.
+
+The second command checks the no-pose counts from the caches and derives the bounds in Table S12 from the reported pose metrics. It does not run pose inference. The capacity calculation below includes the hypothetical review sensitivity analysis in Section S2.
 
 ### 1. Reproduce the Review-Capacity Analysis (Zero External Dependencies)
 
@@ -108,15 +113,15 @@ python3 trace_and_sweep.py --cache caches/hardhats_v2_rtdetr_l_640.jsonl --exter
 Verify bundled cache integrity:
 
 ```bash
-shasum -a 256 -c caches/SHA256SUMS.txt
+(cd caches && shasum -a 256 -c SHA256SUMS.txt)
 ```
 
 ### 3. Regenerate Publication Figures (Figs. 3–5)
 
 ```bash
 pip install -r requirements.txt
-python3 redraw_fig2.py --wide-context
-python3 draw_vectors.py
+python3 redraw_fig2.py --wide-context   # writes Fig2_600ppi.pdf (Fig3.pdf in manuscript)
+python3 draw_vectors.py                 # writes Fig4.pdf and Fig5.pdf
 ```
 
 ---
@@ -135,12 +140,11 @@ python3 draw_vectors.py
 If you find this framework or code useful in your research, please cite:
 
 ```bibtex
-@article{weng2026rtpcam,
+@misc{weng2026rtpcam,
   title   = {RT-PCAM: selective wearer association for real-time safety helmet monitoring},
   author  = {Weng, Weijie and Ma, Hui and Zhang, Boyang},
-  journal = {Journal of Real-Time Image Processing},
   year    = {2026},
-  note    = {Manuscript submitted for publication}
+  note    = {Research manuscript}
 }
 ```
 

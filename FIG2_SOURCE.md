@@ -4,7 +4,7 @@
 
 The editable sources for the research motivation diagram (Fig. 1) are `Fig1_Motivation.pptx` and `Fig1_Motivation.svg`.
 
-The editable sources for the layered RT-PCAM workflow are `Fig2_RTPCAM.ai` (six-layer Adobe Illustrator vector document), `Fig2_RTPCAM.pptx` (native PowerPoint shapes, connectors and text boxes), and `Fig2_RTPCAM.svg`. The photographic crops in H2, H3 and H5 come from three independent Hard Hats v2 test images listed below, using the H3 head and helmet boxes in `inputs/cases.json` (where the helmet score `0.35` falls below the uniform `0.50` cutoff and is retained as weak evidence under hysteresis).
+The editable sources for the layered RT-PCAM workflow are `Fig2_RTPCAM.pptx` (native PowerPoint shapes, connectors and text boxes) and `Fig2_RTPCAM.svg`. The photographic crops in H2, H3 and H5 come from three independent Hard Hats v2 test images listed below, using the H3 head and helmet boxes in `inputs/cases.json` (where the helmet score `0.35` falls below the uniform `0.50` cutoff and is retained as weak evidence under hysteresis).
 
 All labels use embedded vector fonts, and photographic crops are embedded at native pixel resolution without upsampling. In Fig. 2, the candidate-ownership graph, conflict-only pose landmarks and seven-frame track timeline are schematic illustrations of the RT-PCAM decision rules rather than consecutive video frames or additional detections on image H3.
 

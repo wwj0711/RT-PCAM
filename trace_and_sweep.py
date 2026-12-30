@@ -156,7 +156,7 @@ def bench_cpu_us(rows: list[dict], tau: float = 0.50, repeats: int = 5) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Reproduce JRTIP Table 1 policies, association tracing, asymmetric screening, and triage.")
+    ap = argparse.ArgumentParser(description="Reproduce Table 1 policies, association tracing, asymmetric screening, and triage.")
     ap.add_argument("--cache", required=True, type=Path, help="Path to frozen JSONL prediction cache")
     ap.add_argument("--external", action="store_true", help="Use Hard Hats head-level external protocol")
     ap.add_argument("--mode", choices=["eval", "table1", "trace", "sweep", "bench"], default="eval")

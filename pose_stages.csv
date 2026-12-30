@@ -1,0 +1,11 @@
+dataset,stage,policy,source,N,N_pos,compatible_triples,TP_min,TP_max,FP_min,FP_max,J_min,J_max
+SH17,uniform_050,v2,cache,2734,2181,1,1584,1584,66,66,968,968
+SH17,retain_050,v2_hyst,cache,2734,2181,1,1572,1572,63,63,984,984
+SH17,pose_050,v2_hyst,S3 counts,2734,2181,1,1828,1828,82,82,663,663
+SH17,pose_070,v2_hyst,Table 5 bounds,2734,2181,1,1793,1793,69,69,507,507
+SH17,retain_070,v2_hyst,cache,2734,2181,1,1543,1543,51,51,816,816
+Hard Hats v2,uniform_050,v2,cache,5518,1038,1,553,553,1328,1328,2260,2260
+Hard Hats v2,retain_050,v2_asym,cache,5518,1038,1,552,552,1041,1041,2259,2259
+Hard Hats v2,pose_050,v2_asym,Table 5 bounds,5518,1038,36,758,758,1377,1382,1344,1349
+Hard Hats v2,pose_070,v2_asym,Table 5 bounds,5518,1038,6,742,742,1163,1163,930,935
+Hard Hats v2,retain_070,v2_asym,cache,5518,1038,1,555,555,879,879,1723,1723

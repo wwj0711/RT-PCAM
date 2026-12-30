@@ -4,7 +4,7 @@ evidence-asymmetric screening (v2+asym), three-state evidence hysteresis (v2+hys
 conflict-typed queue provenance/priority ranking, and deterministic evaluation tracing.
 
 Paper: "RT-PCAM: selective wearer association for real-time safety helmet monitoring"
-Target journal: Journal of Real-Time Image Processing (Springer Nature)
+Target journal: Displays (Elsevier)
 """
 from __future__ import annotations
 
@@ -268,7 +268,7 @@ def associate_hungarian(
     if matched_pis and helmets:
         w_hk = [
             [
-                eps + max(box_iou(assigned_head[pi], k), cover_ratio(assigned_head[pi], k))  # type: ignore[arg-type]
+                eps + cover_ratio(assigned_head[pi], k)  # type: ignore[arg-type]
                 if helmet_eligible(assigned_head[pi], k, helmet_iou, helmet_cover) else 0.0  # type: ignore[arg-type]
                 for k in helmets
             ]

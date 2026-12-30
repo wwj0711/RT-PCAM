@@ -49,7 +49,7 @@ def fig3():
     panel(1,6,"a","Immediate recall on SH17 (%)")
     panel(234,6,"b","SH17 violation transitions")
     rule(227,0,227,282);rule(1,146,452,146)
-    X=lambda v:31+v*15.2
+    X=lambda v:30+v*15.8
     Y=lambda v:114-(v-65)*3.25
     for t in (65,70,75,80,85,90,95):
         rule(X(0),Y(t),X(12),Y(t))
@@ -61,13 +61,13 @@ def fig3():
     # The outcome and units are shown in the horizontal panel heading.
     text(122,136,"False alerts per 100 persons",8.45,ha="center")
     policies=[("v1",10.02,88.77,180,23),("Hungarian",10.86,88.95,190,53),
-              ("v2",3.40,68.45,97,106),("v2 + screen",2.41,72.63,52,76),
+              ("v2",3.40,68.45,97,106),("v2 + screen",2.41,72.63,53.7,76),
               ("Hungarian + screen",5.38,88.22,117,23),("v1 + defer",5.60,85.97,119,60)]
     for lab,x,y,u,v in policies:
         col=teal if "screen" in lab else blue
         rule(X(x),Y(y),u,v+(5 if v<Y(y) else -5),muted,.6)
         dot(X(x),Y(y),col,"s" if "screen" in lab else "o",19)
-        text(u,v,lab,8.2,lab=="v2 + screen","center")
+        text(u,v,lab,7.95 if lab=="v2 + screen" else 8.2,lab=="v2 + screen","center")
     text(70,105,"F = 3",8.1,ha="right",c=red)
     counts=[[1475,13,0,5],[97,404,0,41],[12,1,15,0],[0,0,0,118]]
     text(257,22,"Before",8.3,True,"center",muted)
@@ -107,7 +107,7 @@ def fig3():
             rect(299,yy-3.1,128,6.2,"#F1F4F6")
             rect(299,yy-3.1,v*1.28,6.2,c)
             if j==2:text(451,yy,f"{v:.1f}",8.35,True,"right",teal)
-    save(5)
+    save(4)
 def fig4():
     canvas(257)
     panel(1,6,"a","Inference time by device (ms)")
